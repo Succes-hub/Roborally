@@ -1,0 +1,85 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{tikz}
+\usetikzlibrary{calc, shadows, backgrounds}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{enumerate}
+\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage{ifthen}
+\usepackage{amsmath}
+\usepackage{mathabx}
+
+\newlength{\tilewidth}
+\setlength{\tilewidth}{7mm}
+
+\newcommand{\tile}[3][0]{%
+  \foreach \elem in {#3}
+  {
+    \draw[x=\tilewidth, y=\tilewidth] 
+    (#2) node[rotate=#1] {\includegraphics[width=\tilewidth]{Images/\elem.pdf}} ;
+  } ;
+}
+
+\newcommand{\textile}[1]{%
+  \begin{tikzpicture}[baseline, anchor=base]
+    \tile{0,0}{#1}
+  \end{tikzpicture}
+}
+
+\tikzset{
+  inline board/.style=
+  {
+    x=\tilewidth, y=\tilewidth,
+    baseline={($( current bounding box.center) - (0,0.3em) $)}
+  },
+  board node/.style=
+  {
+    draw, thick, rounded corners, fill=white, drop shadow, 
+    inner sep = 2pt, outer sep = 0pt
+  },
+  arrow label/.style=
+  {
+    draw, thick, rounded corners, fill=white
+  }
+}
+
+\newcommand{\keystroke}[1]{%
+  \tikz[baseline=(key.base)]
+    \node[%
+      draw,
+      fill=white,
+      drop shadow={shadow xshift=0.25ex,shadow yshift=-0.25ex,fill=black,opacity=0.5},
+      rectangle,
+      rounded corners=2pt,
+      inner sep=1pt,
+      minimum width=5mm,
+      minimum height=5mm
+    ](key) {\textbf{#1}\strut}
+  ;
+}
+
+\newcommand{\mouseclick}[1]{%
+  \tikz[baseline=(symbol.base)]
+  \node[inner sep = 0pt, outer sep = 0pt] (symbol)%
+  {%
+    $\vcenter{\hbox{%
+        \ifthenelse{#1 = 1}%
+        {%
+          \includegraphics[width=4mm]{Images/mouse_left_button.pdf}%
+        }%
+        {%
+          \ifthenelse{#1 = 2}%
+          {%
+            \includegraphics[width=4mm]{Images/mouse_middle_button.pdf}%
+          }%
+          {%
+            \includegraphics[width=4mm]{Images/mouse_right_button.pdf}%
+          }%
+        }%
+    }}$%
+  } ;%
+}
+

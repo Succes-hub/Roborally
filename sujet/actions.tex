@@ -1,0 +1,79 @@
+\documentclass{standalone}
+
+\input{tikzpreamble.tex}
+
+\begin{document}
+
+\begin{tabular}{l|ll}
+  \textbf{Action} & \textbf{Avant} & \textbf{Après} \\
+  \hline
+  Avancer d'une case &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile{1,0}{background}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background,robot}
+  \end{tikzpicture} \\
+  Avancer de deux cases &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile{1,0}{background}
+    \tile{2,0}{background}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background}
+    \tile{2,0}{background,robot}
+  \end{tikzpicture} \\
+  Avancer de trois cases &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile{1,0}{background}
+    \tile{2,0}{background}
+    \tile{3,0}{background}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background}
+    \tile{2,0}{background}
+    \tile{3,0}{background,robot}
+  \end{tikzpicture} \\
+  Reculer d'une case &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background,robot}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile{1,0}{background}
+  \end{tikzpicture} \\
+  Tourner à gauche &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile[90]{0,0}{robot}
+  \end{tikzpicture} \\
+  Tourner à droite &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile[-90]{0,0}{robot}
+  \end{tikzpicture} \\
+  Faire demi tour &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile[180]{0,0}{robot}
+  \end{tikzpicture} \\
+  \hline
+\end{tabular}
+
+\end{document}

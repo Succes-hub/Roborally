@@ -56,6 +56,17 @@ std::size_t LocationHash::operator()(const Location& l) const {
   }
 }
 
+std::size_t RobotHash::operator()(const Robot& r) const {
+  //just in case
+  std::bitset<16*sizeof(int) + 8*sizeof(Robot::Status)> concat ;
+  concat |= r.location.line ;
+  concat <<= 8*sizeof(int) ;
+  concat |= r.location.column ;
+  concat <<= 8*sizeof(Robot::Status) ;
+  concat |= +r.status ;
+  return std::hash< std::bitset<16*sizeof(int) + 8*sizeof(Robot::Status)> >()(concat) ;
+}
+
 /**** Tile manipulation ****/
 
 /* Check whether a tile is a fast belt */

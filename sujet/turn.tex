@@ -1,0 +1,32 @@
+\documentclass{standalone}
+
+\input{tikzpreamble.tex}
+
+\begin{document}
+
+\begin{tabular}[t]{cc}
+  \textbf{Avant} & \textbf{Avancer d'une case} \\
+  \hline
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile{1,0}{background,rotate}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background}
+    \tile[-90]{1,0}{robot}
+    \tile{1,0}{rotate}
+  \end{tikzpicture} \\
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background,robot}
+    \tile[0,xscale=-1]{1,0}{background,rotate}
+  \end{tikzpicture} &
+  \begin{tikzpicture}[inline board]
+    \tile{0,0}{background}
+    \tile{1,0}{background}
+    \tile[90]{1,0}{robot}
+    \tile[0,xscale=-1]{1,0}{rotate}
+  \end{tikzpicture} \\
+\end{tabular}
+
+\end{document}

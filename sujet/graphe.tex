@@ -1,0 +1,336 @@
+\documentclass{standalone}
+
+\input{tikzpreamble.tex}
+
+\newcommand{\fwdone}{$\mathbf{\overset{1}{\rightarrow}}$}
+\newcommand{\fwdtwo}{$\mathbf{\overset{2}{\rightarrow}}$}
+\newcommand{\fwdthree}{$\mathbf{\overset{3}{\rightarrow}}$}
+\newcommand{\bwdone}{$\mathbf{\overset{1}{\leftarrow}}$}
+\newcommand{\turnleft}{$\mathbf{\circlearrowleft}$}
+\newcommand{\turnright}{$\mathbf{\circlearrowright}$}
+\newcommand{\uturn}{$\mathbf{\rightleftarrows}$}
+
+\begin{document}
+
+\noindent
+\begin{tikzpicture}
+  \foreach \i/\posy in {0/10,1/6,2/0}
+  {
+    \foreach \j/\posx/\angle in {0/0/0,1/4/90,2/8/180,3/12/270}
+    {
+      \draw (\posx,\posy) 
+      node[board node] (\i\j) {%
+        \begin{tikzpicture}
+          \tile{0,0}{background}
+          \tile{1,0}{background}
+          \tile{2,0}{background}
+          \tile[\angle]{\i,0}{robot}
+          \tile{1,0}{forward}
+        \end{tikzpicture}
+      } ;
+    }
+  }
+
+  %00
+  \draw[-latex, thick] 
+  (00) 
+  to[out=-125, in=125]
+  node[midway, arrow label] {\fwdone, \fwdtwo} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (00) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (01) 
+  ;
+  \draw[-latex, thick] 
+  (00) 
+  to[out=-20, in=200]
+  node[midway, arrow label] {\uturn} 
+  (02) 
+  ;
+  \draw[-latex, thick] 
+  (00) 
+  to[out=25, in=155]
+  node[midway, arrow label] {\turnright} 
+  (03) 
+  ;
+
+  %01
+  \draw[-latex, thick] 
+  (01) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (00) 
+  ;
+  \draw[-latex, thick] 
+  (01) 
+  to[out=-20, in=200]
+  node[pos=0.7, arrow label] {\uturn} 
+  (03) 
+  ;
+  \draw[-latex, thick] 
+  (01) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (02) 
+  ;
+
+  %02
+  \draw[-latex, thick] 
+  (02) 
+  to[out=-120, in=120]
+  node[pos=0.2, arrow label] {\bwdone} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (02) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (01) 
+  ;
+  \draw[-latex, thick] 
+  (02) 
+  to[out=160, in=20]
+  node[midway, arrow label] {\uturn} 
+  (00) 
+  ;
+  \draw[-latex, thick] 
+  (02) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (03) 
+  ;
+
+  %03
+  \draw[-latex, thick] 
+  (03) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (02) 
+  ;
+  \draw[-latex, thick] 
+  (03) 
+  to[out=160, in=20]
+  node[midway, arrow label] {\uturn} 
+  (01) 
+  ;
+  \draw[-latex, thick] 
+  (03) 
+  to[out=205, in=-25]
+  node[midway, arrow label] {\turnleft} 
+  (00) 
+  ;
+
+  %10
+  \draw[-latex, thick] 
+  (10) 
+  to[]
+  node[midway, arrow label] {\fwdone} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (10) 
+  to[]
+  node[midway, arrow label] {\bwdone} 
+  (00) 
+  ;
+  \draw[-latex, thick] 
+  (10) 
+  to[]
+  node[pos=0.2, arrow label] {\turnleft} 
+  (21) 
+  ;
+  \draw[-latex, thick] 
+  (10) 
+  to[]
+  node[pos=0.08, arrow label] {\turnright} 
+  (23) 
+  ;
+  \draw[-latex, thick] 
+  (10) 
+  to[]
+  node[pos=0.2, arrow label] {\uturn} 
+  (22) 
+  ;
+
+  %11
+  \draw[-latex, thick] 
+  (11) 
+  to[]
+  node[pos=0.2, arrow label] {\turnleft} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (11) 
+  to[]
+  node[pos=0.08, arrow label] {\turnright} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (11) 
+  to[]
+  node[pos=0.08, arrow label] {\uturn} 
+  (23) 
+  ;
+
+  %12
+  \draw[-latex, thick] 
+  (12) 
+  to[]
+  node[pos=0.5, arrow label] {\fwdone} 
+  (02) 
+  ;
+  \draw[-latex, thick] 
+  (12) 
+  to[]
+  node[pos=0.2, arrow label] {\bwdone} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (12) 
+  to[]
+  node[pos=0.08, arrow label] {\turnleft} 
+  (23) 
+  ;
+  \draw[-latex, thick] 
+  (12) 
+  to[]
+  node[pos=0.2, arrow label] {\turnright} 
+  (21) 
+  ;
+  \draw[-latex, thick] 
+  (12) 
+  to[]
+  node[pos=0.08, arrow label] {\uturn} 
+  (20) 
+  ;
+
+  %13
+  \draw[-latex, thick] 
+  (13) 
+  to[]
+  node[pos=0.08, arrow label] {\turnleft} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (13) 
+  to[]
+  node[pos=0.2, arrow label] {\turnright} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (13) 
+  to[]
+  node[pos=0.2, arrow label] {\uturn} 
+  (21) 
+  ;
+
+  %20
+  \draw[-latex, thick] 
+  (20) 
+  to[out=-45, in=-135, looseness=7]
+  node[midway, arrow label] {\bwdone} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (20) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (21) 
+  ;
+  \draw[-latex, thick] 
+  (20) 
+  to[out=-20, in=200]
+  node[midway, arrow label] {\uturn} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (20) 
+  to[out=25, in=155]
+  node[pos=0.35, arrow label] {\turnright} 
+  (23) 
+  ;
+
+  %21
+  \draw[-latex, thick] 
+  (21) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (21) 
+  to[out=-20, in=200]
+  node[midway, arrow label] {\uturn} 
+  (23) 
+  ;
+  \draw[-latex, thick] 
+  (21) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (22) 
+  ;
+
+  %22
+  \draw[-latex, thick] 
+  (22) 
+  to[out=-45, in=-135, looseness=7]
+  node[midway, arrow label] {\fwdone} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (22) 
+  to[out=60, in=-60]
+  node[pos=0.8, arrow label] {\fwdtwo} 
+  (02) 
+  ;
+  \draw[-latex, thick] 
+  (22) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (21) 
+  ;
+  \draw[-latex, thick] 
+  (22) 
+  to[out=160, in=20]
+  node[midway, arrow label] {\uturn} 
+  (20) 
+  ;
+  \draw[-latex, thick] 
+  (22) 
+  to[out=10, in=170]
+  node[midway, arrow label] {\turnleft} 
+  (23) 
+  ;
+
+  %23
+  \draw[-latex, thick] 
+  (23) 
+  to[out=190, in=-10]
+  node[midway, arrow label] {\turnright} 
+  (22) 
+  ;
+  \draw[-latex, thick] 
+  (23) 
+  to[out=160, in=20]
+  node[pos=0.3, arrow label] {\uturn} 
+  (21) 
+  ;
+  \draw[-latex, thick] 
+  (23) 
+  to[out=205, in=-25]
+  node[midway, arrow label] {\turnleft} 
+  (20) 
+  ;
+
+  \draw
+    ( 0,-3) node {\fwdone, \fwdtwo, \fwdthree : avancer}
+    ( 4,-3) node {\bwdone : reculer}
+    ( 8,-3) node {\turnleft, \turnright : tourner}
+    (12,-3) node {\uturn : faire demi tour}
+  ;
+\end{tikzpicture}
+
+\end{document}

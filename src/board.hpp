@@ -62,6 +62,12 @@ struct Robot {
   Status status ;
 } ;
 
+/* hash function for robots */
+
+struct RobotHash {
+  std::size_t operator()(const Robot& r) const ;
+} ;
+
 /* Board */
 
 struct Board {
