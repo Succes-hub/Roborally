@@ -286,7 +286,7 @@ Board::Board (
   board_file.open(filename) ;
 
   /* read the board */
-  while(true) {
+  while(board_file) {
     Location spot ;
     int type ;
     board_file >> spot.line >> spot.column >> type ;

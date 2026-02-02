@@ -1,0 +1,5 @@
+*.d
+*.o
+src/app
+src/test_board
+build/*

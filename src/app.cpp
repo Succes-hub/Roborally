@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <sstream>
+#include <filesystem>
 
 int main(int argc, char** argv) {
 
@@ -18,7 +19,8 @@ int main(int argc, char** argv) {
 
   // loading the board
 
-  Board b(argv[1]) ;
+  std::filesystem::path board_file = argv[1] ;
+  Board b(board_file.string()) ;
 
   //http server
 
@@ -26,7 +28,7 @@ int main(int argc, char** argv) {
   
   //api for interaction
 
-  srv.Get("/board", [b](const Request& req, Response& res) {
+  srv.Get("/board", [b]([[maybe_unused]]const Request& req, Response& res) {
     std::stringstream json ;
     b.json(json) ;
     res.set_content(json.str(), "application/json") ;
@@ -96,7 +98,7 @@ int main(int argc, char** argv) {
 
   //serve appdata folder for static files
   
-  auto ret = srv.set_mount_point("/", "./appdata") ;
+  auto ret = srv.set_mount_point("/", board_file.parent_path().append("appdata").c_str()) ;
   if(!ret) {
     std::cout << "données de l'application introuvables" << std::endl ;
     return 2 ;
