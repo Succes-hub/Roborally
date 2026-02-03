@@ -116,11 +116,36 @@ plateau de jeu, créer un robot, et jouer des coups. Vous n'avez donc pas à
 comprendre le détail des règles de déplacement du robot, il vous suffit
 d'utiliser la méthode "play" de la classe "Board".
 
+#### Position sur le plateau
+
+La classe `Location` est prévue pour permettre de stocker la position du robot
+sur le plateau. Cette position est définie via deux coordonnées, la ligne et la
+colonne. Une fonction de hashage est également fournie pour cette classe, ce qui
+vous permet de l'utiliser comme clé dans une table de hashage.
+
 #### Robot
 
 `Robot` est la classe permettant de modéliser un robot. Elle contient une
 position, encodée sous la forme de deux coordonnées ligne et colonne, et un
-status, qui indique l'orientation du robot, ou s'il est mort.
+statut, qui indique l'orientation du robot, ou s'il est mort. La position du
+robot utilise la classe `Location` décrite plus haut. Son status est décrit via
+l'énumération `Robot::Status`. Une variable de ce type peut être créée via par
+exemple
+
+```cpp
+Robot::Status status = Robot::Satus::SOUTH ;
+```
+
+Une autre énumération `Robot::Move` est fournie pour décrire les différentes
+actions possibles pour le robot. Il est possible de créer une variable de ce
+type via par exemple
+
+```cpp
+Robot::Move move = Robot::Move::TURN_LEFT ;
+```
+
+Une fonction de hashage est également fournir pour la classe `Robot`, afin de
+pouvoir l'utiliser comme clé dans une table de hashage.
 
 #### Plateau
 
@@ -255,6 +280,15 @@ devra être facilemenent compilable par votre correcteur. Un fichier "readme"
 fournira les éléments clés pour sa prise en main. À l'issue du projet, un
 entretien oral sera réalisé avec votre correcteur pour évaluer votre maîtrise du
 code rendu.
+
+> [!caution]
+> Il est probable que vous soyez tentés d'utiliser l'intelligence articificielle
+> pour vous conseiller ou produire du code. Attention cependant, car si vous ne 
+> savez pas faire vous-même ce que vous lui demandez, vous ne serez pas en
+> mesure de juger sa production. Il est probable que le code produit soit hors
+> sujet, ou que vous ne soyez pas en mesure de l'expliquer clairement. Lors de
+> l'entretien, un code que vous ne saurez pas expliquer clairement de rapportera
+> aucun point, même s'il fonctionne.
 
 S'il reste des bugs ou des fuites mémoire dans votre code, il sera
 pertinent de le mentionner, ainsi que les informations que vous avez : savoir

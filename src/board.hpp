@@ -17,16 +17,11 @@ struct Location {
   Location() {}
 
   bool operator==(const Location& rhs) const ;
+  std::size_t hash() const ;
 
   int line ;
   int column ;
 
-} ;
-
-/* hash function for locations */
-
-struct LocationHash {
-  std::size_t operator()(const Location& l) const ;
 } ;
 
 /* Robot */
@@ -55,17 +50,33 @@ struct Robot {
     DEAD
   } ;
 
+  std::size_t hash() const ;
+
   /* A robot contains a location an a status */
 
   Location location ;
   Status status ;
 } ;
 
-/* hash function for robots */
+} //end of namespace RR
 
-struct RobotHash {
-  std::size_t operator()(const Robot& r) const ;
+/* Hash functions */
+
+template<>
+struct std::hash<RR::Location> {
+  std::size_t operator()(const RR::Location& location) const {
+    return location.hash() ;
+  }
 } ;
+
+template<>
+struct std::hash<RR::Robot> {
+  std::size_t operator()(const RR::Robot& robot) const {
+    return robot.hash() ;
+  }
+} ;
+
+namespace RR {
 
 /* Board */
 
@@ -145,7 +156,7 @@ struct Board {
 
   /* the tiles are stored in a hash table */
 
-  std::unordered_map<Location, TileType, LocationHash> tiles ;
+  std::unordered_map<Location, TileType> tiles ;
 } ;
 
 } //end of namespace RR

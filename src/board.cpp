@@ -39,31 +39,31 @@ bool Location::operator==(const Location& rhs) const {
   return (line == rhs.line) && (column == rhs.column) ;
 }
 
-std::size_t LocationHash::operator()(const Location& l) const {
+std::size_t Location::hash() const {
   if(sizeof(long long) == 2*sizeof(int)) {
     //this supposedly always happens
-    long long concat = l.line ;
+    long long concat = line ;
     concat <<= 8*sizeof(int) ;
-    concat += l.column ;
+    concat += column ;
     return std::hash<long long>()(concat) ;
   } else {
     //just in case
     std::bitset<16*sizeof(int)> concat ;
-    concat |= l.line ;
+    concat |= line ;
     concat <<= 8*sizeof(int) ;
-    concat |= l.column ;
+    concat |= column ;
     return std::hash< std::bitset<16*sizeof(int)> >()(concat) ;
   }
 }
 
-std::size_t RobotHash::operator()(const Robot& r) const {
+std::size_t Robot::hash() const {
   //just in case
   std::bitset<16*sizeof(int) + 8*sizeof(Robot::Status)> concat ;
-  concat |= r.location.line ;
+  concat |= location.line ;
   concat <<= 8*sizeof(int) ;
-  concat |= r.location.column ;
+  concat |= location.column ;
   concat <<= 8*sizeof(Robot::Status) ;
-  concat |= +r.status ;
+  concat |= +status ;
   return std::hash< std::bitset<16*sizeof(int) + 8*sizeof(Robot::Status)> >()(concat) ;
 }
 

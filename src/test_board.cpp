@@ -19,7 +19,7 @@ int main(int argc, char** argv) {
   RR::Board b(board_file) ;
   b.save("/tmp/cpy.txt") ;
 
-  std::unordered_map<RR::Robot, int, RR::RobotHash> rmap ;
+  std::unordered_map<RR::Robot, int> rmap ;
 
   return 0 ;
 }
