@@ -281,7 +281,7 @@ fournira les éléments clés pour sa prise en main. À l'issue du projet, un
 entretien oral sera réalisé avec votre correcteur pour évaluer votre maîtrise du
 code rendu.
 
-> [!caution]
+> [!caution] Avertissement
 > Il est probable que vous soyez tentés d'utiliser l'intelligence articificielle
 > pour vous conseiller ou produire du code. Attention cependant, car si vous ne 
 > savez pas faire vous-même ce que vous lui demandez, vous ne serez pas en
