@@ -166,6 +166,14 @@ navigateur web à l'adresse [http://localhost:8080](http://localhost:8080). Si
 tout fonctionne bien, vous devriez voir un plateau, pouvoir cliquer dessus pour
 placer un robot, et utiliser les boutons en dessous pour jouer des coups.
 
+### Compilation
+
+Deux méthodes de compilation sont fournies. Vous pouvez utiliser le `Makefile`
+fourni dans le dossier `src` pour produire les outils proposés dans ce même
+dossier. Il est également possible d'utiliser `cmake`, un fichier
+`CMakeLists.txt` est fourni. Selon la méthode choisie, éditez ces fichiers pour
+ajouter vos propres fichiers.
+
 ## Consignes
 
 ### Structures de données
@@ -273,15 +281,23 @@ chercher d'autres stratégies pour le robot.
 
 ### Modalités de rendu et évaluation
 
+#### Versionnement
+
+Vous utiliserez la forge de lyon 1 pour versionner votre projet. Créez votre
+propre fork de ce projet, en privé pour que votre travail reste le votre, et
+ajoutez votre encadrant aux membres de de votre dépôt. Au minimum, vous
+réaliserez à la fin de chaque séance un commit qui nous permettra de suivre
+votre progression. N'hésitez pas à en ajouter plus.
+
 #### Composition et envoi de l'archive
 
-Votre projet sera à déposer sous forme d'une archive sur TOMUSS. Il
+Votre projet final sera à déposer sous forme d'une archive sur TOMUSS. Il
 devra être facilemenent compilable par votre correcteur. Un fichier "readme"
 fournira les éléments clés pour sa prise en main. À l'issue du projet, un
 entretien oral sera réalisé avec votre correcteur pour évaluer votre maîtrise du
 code rendu.
 
-> [!caution] Avertissement
+> [!caution] Attention
 > Il est probable que vous soyez tentés d'utiliser l'intelligence articificielle
 > pour vous conseiller ou produire du code. Attention cependant, car si vous ne 
 > savez pas faire vous-même ce que vous lui demandez, vous ne serez pas en
@@ -294,3 +310,15 @@ S'il reste des bugs ou des fuites mémoire dans votre code, il sera
 pertinent de le mentionner, ainsi que les informations que vous avez : savoir
 que vous avez repéré et analysé un bug est une information importante pour
 l'évaluation de votre projet.
+
+#### En cas de problème
+
+En cas de problème, en particulier pour le rendu ou la soutenance de votre
+projet, prenez contact avec votre encadrant pour trouver une solution.
+
+> [!caution] Attention
+> La seconde chance ne permet pas de rattraper le projet. Un projet non rendu
+> sera synonyme de défaillance à l'UE. Une défaillance ne peut pas être
+> compensée, et cette défaillance entraînera donc votre échec à l'année. Il faut
+> donc absolument rendre quelque chose, même très incomplet pour éviter cette
+> défaillance.
