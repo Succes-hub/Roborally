@@ -23,5 +23,6 @@ Maintain files based on their dependencies
 
 This build supports: non-POSIX extensions, POSIX 2024, POSIX 2017
 In strict POSIX mode the 2024 standard is enforced by default
+
 C:\Users\etulyon1\scoop\apps\busybox\current\busybox.exe: unknown option -- print-data-base
 

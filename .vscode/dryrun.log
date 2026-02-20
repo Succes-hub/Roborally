@@ -1,4 +1,4 @@
-make.exe --dry-run --always-make --keep-going --print-directory
+make.exe --dry-run --keep-going --print-directory
 BusyBox v1.38.0-FRP-5857-g3681e397f (2025-10-10 08:26:06 UTC)
 
 Usage: make [--posix] [-C DIR] [-f FILE] [-j NUM] [-x PRAG] [-eiknpqrsSt] [MACRO[:[:[:]]]=VAL]... [TARGET]...
@@ -23,5 +23,6 @@ Maintain files based on their dependencies
 
 This build supports: non-POSIX extensions, POSIX 2024, POSIX 2017
 In strict POSIX mode the 2024 standard is enforced by default
+
 C:\Users\etulyon1\scoop\apps\busybox\current\busybox.exe: unknown option -- dry-run
 
